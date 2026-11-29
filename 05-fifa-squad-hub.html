@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FC 26 — Ultimate Squad & Transfer Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="05-fifa-squad-hub.css" />
+</head>
+<body>
+
+  <!-- TOP TELEMETRY BAR -->
+  <header class="top-bar">
+    <div class="brand">
+      <span class="badge-live">LIVE</span>
+      <h1>FC 26 // ULTIMATE TRANSFER & SQUAD HUB</h1>
+    </div>
+    <div class="club-meta">
+      <div class="meta-pill">BUDGET: <strong>€245.0M</strong></div>
+      <div class="meta-pill">SQUAD RATING: <strong id="teamOvr">94 OVR</strong></div>
+      <div class="meta-pill">CHEMISTRY: <strong>33 / 33</strong></div>
+    </div>
+  </header>
+
+  <!-- MAIN ARENA GRID -->
+  <main class="arena-grid">
+
+    <!-- LEFT: 3D HOLOGRAPHIC PLAYER CARD -->
+    <section class="showcase-panel">
+      <div class="panel-header">
+        <span>ACTIVE SCOUT TARGET</span>
+        <span class="card-tier-tag" id="tierTag">TOTY ICON EDITION</span>
+      </div>
+
+      <div class="card-stage">
+        <div class="fut-card toty" id="playerCard">
+          <div class="holo-glare"></div>
+
+          <div class="card-top">
+            <div class="rating-col">
+              <div class="ovr" id="pOvr">97</div>
+              <div class="pos" id="pPos">ST</div>
+              <div class="divider-line"></div>
+              <div class="flag-box" id="pNation">🇧🇷 BRA</div>
+              <div class="club-box" id="pClub">RMA</div>
+            </div>
+
+            <div class="player-visual">
+              <div class="silhouette-ring"></div>
+              <svg viewBox="0 0 200 200" class="player-svg">
+                <defs>
+                  <linearGradient id="kitGrad" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#facc15" />
+                    <stop offset="100%" stop-color="#ca8a04" />
+                  </linearGradient>
+                </defs>
+                <circle cx="100" cy="62" r="30" fill="#e2e8f0" />
+                <path d="M45 185 C45 125, 155 125, 155 185 Z" fill="url(#kitGrad)" />
+                <text x="100" y="168" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="28" fill="#090d16" id="jerseyNum">09</text>
+              </svg>
+            </div>
+          </div>
+
+          <div class="player-name" id="pName">RONALDO NAZÁRIO</div>
+
+          <div class="stats-grid">
+            <div class="stat-item"><span id="sPac">98</span> PAC</div>
+            <div class="stat-item"><span id="sDri">97</span> DRI</div>
+            <div class="stat-item"><span id="sSho">97</span> SHO</div>
+            <div class="stat-item"><span id="sDef">48</span> DEF</div>
+            <div class="stat-item"><span id="sPas">89</span> PAS</div>
+            <div class="stat-item"><span id="sPhy">91</span> PHY</div>
+          </div>
+
+          <div class="card-footer">
+            <span>5★ SKILL MOVES</span>
+            <span>5★ WEAK FOOT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLAYER SWITCHER CONTROLS -->
+      <div class="card-controls">
+        <button class="fc-btn active" onclick="loadPlayer(0, this)">R9 ICON (97)</button>
+        <button class="fc-btn" onclick="loadPlayer(1, this)">MBAPPÉ TOTY (96)</button>
+        <button class="fc-btn" onclick="loadPlayer(2, this)">BELLINGHAM (95)</button>
+        <button class="fc-btn" onclick="loadPlayer(3, this)">YAMAL FUTURE (93)</button>
+      </div>
+    </section>
+
+    <!-- CENTER: TACTICAL PITCH & LIVE ATTRIBUTE BARS -->
+    <section class="tactical-panel">
+      <div class="panel-header">
+        <span>4-3-3 ATTACKING FORMATION</span>
+        <span>DEPTH: 71 // PRESS AFTER LOSS</span>
+      </div>
+
+      <div class="pitch">
+        <div class="pitch-line-mid"></div>
+        <div class="pitch-circle"></div>
+        <div class="pitch-box-top"></div>
+        <div class="pitch-box-bottom"></div>
+
+        <!-- PITCH NODES -->
+        <div class="pitch-row">
+          <div class="node"><span>LW</span>94</div>
+          <div class="node active-node" id="pitchSt"><span>ST</span>97</div>
+          <div class="node"><span>RW</span>93</div>
+        </div>
+        <div class="pitch-row">
+          <div class="node"><span>CM</span>95</div>
+          <div class="node"><span>CAM</span>94</div>
+          <div class="node"><span>CM</span>92</div>
+        </div>
+        <div class="pitch-row">
+          <div class="node"><span>LB</span>91</div>
+          <div class="node"><span>CB</span>94</div>
+          <div class="node"><span>CB</span>93</div>
+          <div class="node"><span>RB</span>92</div>
+        </div>
+        <div class="pitch-row">
+          <div class="node gk"><span>GK</span>93</div>
+        </div>
+      </div>
+
+      <!-- LIVE ATTRIBUTE TELEMETRY -->
+      <div class="telemetry-bars">
+        <div class="bar-row">
+          <span>SPRINT & ACCELERATION</span>
+          <div class="bar-track"><div class="bar-fill" id="barPac" style="width: 98%"></div></div>
+          <strong id="valPac">98</strong>
+        </div>
+        <div class="bar-row">
+          <span>FINISHING & SHOT POWER</span>
+          <div class="bar-track"><div class="bar-fill" id="barSho" style="width: 97%"></div></div>
+          <strong id="valSho">97</strong>
+        </div>
+        <div class="bar-row">
+          <span>BALL CONTROL & AGILITY</span>
+          <div class="bar-track"><div class="bar-fill" id="barDri" style="width: 97%"></div></div>
+          <strong id="valDri">97</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: LIVE TRANSFER WIRE & MARKET UPDATES -->
+    <aside class="market-panel">
+      <div class="panel-header">
+        <span>LIVE TRANSFER WIRE</span>
+        <span class="pulse-dot">●</span>
+      </div>
+
+      <div class="feed-list">
+        <div class="feed-card">
+          <div class="feed-top">
+            <span class="tag-deal">OFFICIAL UPDATE</span>
+            <span>2M AGO</span>
+          </div>
+          <h4>TOTY Rating Upgrade Unlocked</h4>
+          <p>Dynamic dynamic-playstyles+ boost applied to all front-three attackers after Champions League milestone.</p>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-top">
+            <span class="tag-rumor">MARKET SURGE</span>
+            <span>14M AGO</span>
+          </div>
+          <h4>Transfer Value +18.4%</h4>
+          <p>High demand in Weekend League finals pushes 5-star weak-foot strikers to peak valuation.</p>
+        </div>
+
+        <div class="feed-card">
+          <div class="feed-top">
+            <span class="tag-deal">CHEMISTRY BOOST</span>
+            <span>39M AGO</span>
+          </div>
+          <h4>Full Icon Link Activated</h4>
+          <p>Manager league modifier grants +3 diamond chemistry across all hybrid squad positions.</p>
+        </div>
+
+        <div class="contract-box">
+          <div class="contract-row"><span>MARKET VALUE</span><strong id="pPrice">€142.5M</strong></div>
+          <div class="contract-row"><span>PLAYSTYLE+</span><strong id="pPlaystyle">FINESSE SHOT+</strong></div>
+          <button class="sign-btn" id="signBtn" onclick="signPlayer()">EXECUTE TRANSFER SIGNING</button>
+        </div>
+      </div>
+    </aside>
+
+  </main>
+
+  <script>
+    const players = [
+      {
+        ovr: 97, pos: "ST", nation: "🇧🇷 BRA", club: "ICON", num: "09",
+        name: "RONALDO NAZÁRIO", tier: "TOTY ICON EDITION", theme: "toty",
+        pac: 98, sho: 97, pas: 89, dri: 97, def: 48, phy: 91,
+        price: "€142.5M", style: "QUICK STEP+"
+      },
+      {
+        ovr: 96, pos: "ST", nation: "🇫🇷 FRA", club: "RMA", num: "09",
+        name: "KYLIAN MBAPPÉ", tier: "TEAM OF THE YEAR", theme: "blue-toty",
+        pac: 99, sho: 95, pas: 88, dri: 96, def: 42, phy: 86,
+        price: "€185.0M", style: "RAPID+"
+      },
+      {
+        ovr: 95, pos: "CAM", nation: "🏴 ENG", club: "RMA", num: "05",
+        name: "JUDE BELLINGHAM", tier: "CHAMPIONS EDITION", theme: "purple-ucl",
+        pac: 89, sho: 92, pas: 93, dri: 95, def: 86, phy: 92,
+        price: "€160.0M", style: "INCISIVE PASS+"
+      },
+      {
+        ovr: 93, pos: "RW", nation: "🇪🇸 ESP", club: "FCB", num: "19",
+        name: "LAMINE YAMAL", tier: "FUTURE STARS", theme: "emerald-fs",
+        pac: 95, sho: 88, pas: 91, dri: 96, def: 38, phy: 74,
+        price: "€130.0M", style: "TRIVELA+"
+      }
+    ];
+
+    function loadPlayer(idx, btn) {
+      document.querySelectorAll('.fc-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const p = players[idx];
+      const card = document.getElementById('playerCard');
+      card.className = 'fut-card ' + p.theme;
+
+      document.getElementById('pOvr').textContent = p.ovr;
+      document.getElementById('pPos').textContent = p.pos;
+      document.getElementById('pNation').textContent = p.nation;
+      document.getElementById('pClub').textContent = p.club;
+      document.getElementById('jerseyNum').textContent = p.num;
+      document.getElementById('pName').textContent = p.name;
+      document.getElementById('tierTag').textContent = p.tier;
+
+      document.getElementById('sPac').textContent = p.pac;
+      document.getElementById('sSho').textContent = p.sho;
+      document.getElementById('sPas').textContent = p.pas;
+      document.getElementById('sDri').textContent = p.dri;
+      document.getElementById('sDef').textContent = p.def;
+      document.getElementById('sPhy').textContent = p.phy;
+
+      document.getElementById('barPac').style.width = p.pac + '%';
+      document.getElementById('valPac').textContent = p.pac;
+      document.getElementById('barSho').style.width = p.sho + '%';
+      document.getElementById('valSho').textContent = p.sho;
+      document.getElementById('barDri').style.width = p.dri + '%';
+      document.getElementById('valDri').textContent = p.dri;
+
+      document.getElementById('pPrice').textContent = p.price;
+      document.getElementById('pPlaystyle').textContent = p.style;
+      document.getElementById('pitchSt').innerHTML = `<span>${p.pos}</span>${p.ovr}`;
+
+      const signBtn = document.getElementById('signBtn');
+      signBtn.textContent = "EXECUTE TRANSFER SIGNING";
+      signBtn.style.background = "";
+    }
+
+    function signPlayer() {
+      const btn = document.getElementById('signBtn');
+      btn.textContent = "✓ SIGNED TO STARTING XI";
+      btn.style.background = "#16a34a";
+    }
+
+    // 3D MOUSE TILT EFFECT
+    const card = document.getElementById('playerCard');
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateY(${x * 24}deg) rotateX(${-y * 24}deg) scale(1.03)`;
+    });
+
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = `perspective(900px) rotateY(0deg) rotateX(0deg) scale(1)`;
+    });
+  </script>
+</body>
+</html>
