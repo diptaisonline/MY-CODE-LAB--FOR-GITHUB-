@@ -54,7 +54,7 @@ def run_3d_donut():
                             luminance_index = int(L * 8)
                             screen[idx] = luminance_chars[min(luminance_index, len(luminance_chars) - 1)]
 
-            
+        
             output = ["\x1b[H"]
             for i in range(0, width * height, width):
                 output.append("".join(screen[i:i + width]))
