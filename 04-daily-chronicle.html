@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE DAILY CHRONICLE — Digital Broadsheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;0,900;1,600&family=Lora:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --paper: #f3efe6;
+      --paper-alt: #eae4d5;
+      --ink: #141413;
+      --ink-muted: #4a4843;
+      --border: #141413;
+      --accent: #b91c1c;
+      --font-scale: 1;
+    }
+
+    body.dark-ink {
+      --paper: #121211;
+      --paper-alt: #1b1b19;
+      --ink: #ebe6d9;
+      --ink-muted: #a39e93;
+      --border: #525049;
+      --accent: #ef4444;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: 'Lora', Georgia, serif;
+      font-size: calc(14px * var(--font-scale));
+      line-height: 1.45;
+      transition: background 0.25s, color 0.25s;
+      overflow-x: hidden;
+    }
+
+    /* TOP BREAKING TICKER */
+    .ticker-wrap {
+      background: var(--ink);
+      color: var(--paper);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      display: flex;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      overflow: hidden;
+    }
+
+    .ticker-badge {
+      background: var(--accent);
+      color: #fff;
+      padding: 0.35rem 0.8rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .ticker-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 28s linear infinite;
+      padding-left: 1rem;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      padding: 0.8rem 1.2rem 0.5rem;
+      border-bottom: 4px double var(--border);
+    }
+
+    .meta-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .title-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .ear-box {
+      border: 1px solid var(--border);
+      padding: 0.45rem;
+      font-size: 0.75rem;
+      background: var(--paper-alt);
+      text-align: left;
+    }
+
+    .ear-box strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    h1.paper-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5.2vw, 4.4rem);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .motto {
+      font-style: italic;
+      font-size: 0.8rem;
+      margin-top: 0.25rem;
+      color: var(--ink-muted);
+    }
+
+    /* NAVIGATION & CONTROLS */
+    .nav-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      border-bottom: 2px solid var(--border);
+      background: var(--paper-alt);
+      padding: 0.35rem 1.2rem;
+      gap: 0.5rem;
+    }
+
+    .sections, .controls {
+      display: flex;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    button.btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.25rem 0.6rem;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: 0.15s;
+    }
+
+    button.btn:hover, button.btn.active {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* DENSE BROADSHEET GRID - ZERO EMPTY SPACE */
+    .broadsheet {
+      display: grid;
+      grid-template-columns: 1.1fr 2fr 1.1fr;
+      border-bottom: 2px solid var(--border);
+    }
+
+    @media (max-width: 1024px) {
+      .broadsheet { grid-template-columns: 1fr 1.6fr; }
+      .col-right { grid-column: 1 / -1; border-top: 2px solid var(--border); }
+      .title-row { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 680px) {
+      .broadsheet { grid-template-columns: 1fr; }
+    }
+
+    .col {
+      padding: 0.9rem;
+    }
+
+    .col-left {
+      border-right: 1px solid var(--border);
+    }
+
+    .col-center {
+      border-right: 1px solid var(--border);
+    }
+
+    /* ARTICLE STYLING */
+    article.story {
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+
+    article.story:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    article.story:hover h2, article.story:hover h3 {
+      color: var(--accent);
+    }
+
+    .kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2.lead-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 0.2rem 0 0.5rem;
+    }
+
+    h3.sub-headline {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.15;
+      margin: 0.2rem 0 0.35rem;
+    }
+
+    .byline {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.45rem;
+    }
+
+    .dropcap::first-letter {
+      float: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.1rem;
+      line-height: 0.82;
+      padding-right: 0.45rem;
+      font-weight: 900;
+    }
+
+    /* PROCEDURAL HALFTONE ARTWORK */
+    .halftone-box {
+      width: 100%;
+      height: 210px;
+      border: 1px solid var(--border);
+      margin: 0.5rem 0;
+      position: relative;
+      overflow: hidden;
+      background: #1a1a1a;
+    }
+
+    canvas#artCanvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .caption {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.4rem;
+      margin-bottom: 0.6rem;
+    }
+
+    /* SUB-GRID INSIDE CENTER */
+    .sub-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+      margin-top: 0.6rem;
+      padding-top: 0.6rem;
+      border-top: 2px solid var(--border);
+    }
+
+    .sub-columns > div:first-child {
+      border-right: 1px solid var(--border);
+      padding-right: 0.9rem;
+    }
+
+    /* WIDGET BOXES */
+    .widget {
+      border: 1px solid var(--border);
+      background: var(--paper-alt);
+      padding: 0.7rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .widget-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.3rem;
+      margin-bottom: 0.5rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .market-row {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 0.25rem 0;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    .up { color: #15803d; font-weight: 700; }
+    .down { color: #b91c1c; font-weight: 700; }
+
+    .poll-option {
+      display: block;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 0.35rem;
+      padding: 0.35rem 0.5rem;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      cursor: pointer;
+    }
+
+    .poll-option:hover {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    /* BOTTOM CLASSIFIEDS STRIP */
+    .classifieds {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      background: var(--paper-alt);
+      border-bottom: 4px double var(--border);
+    }
+
+    .ad-box {
+      padding: 0.7rem;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.78rem;
+    }
+
+    .ad-box h4 {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--paper);
+      padding: 0.15rem 0.4rem;
+      margin-bottom: 0.35rem;
+      display: inline-block;
+    }
+
+    /* ARTICLE MODAL */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 100;
+    }
+
+    .modal-paper {
+      background: var(--paper);
+      color: var(--ink);
+      border: 3px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      padding: 1.5rem;
+      box-shadow: 10px 10px 0px var(--ink);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LIVE BREAKING TICKER -->
+  <div class="ticker-wrap">
+    <div class="ticker-badge">BREAKING WIRE</div>
+    <div class="ticker-track" id="tickerTrack">
+      <span>+++ QUANTUM COMPILERS HIT 99.4% EFFICIENCY IN TOKYO LABS +++ LOCAL DEVELOPER AUTOMATES ENTIRE GITHUB WORKFLOW IN 48 HOURS +++ NEURAL RENDERING REPLACES LEGACY SHADERS +++ CLICK ANY HEADLINE TO READ FULL DISPATCH +++ </span>
+      <span>+++ QUANTUM COMPILERS HIT 99.4% EFFICIENCY IN TOKYO LABS +++ LOCAL DEVELOPER AUTOMATES ENTIRE GITHUB WORKFLOW IN 48 HOURS +++ NEURAL RENDERING REPLACES LEGACY SHADERS +++ CLICK ANY HEADLINE TO READ FULL DISPATCH +++ </span>
+    </div>
+  </div>
+
+  <!-- MASTHEAD -->
+  <header class="masthead">
+    <div class="meta-bar">
+      <span id="liveDate">LOADING DATE...</span>
+      <span>VOL. CXIV • NO. 333 • DHAKA / GLOBAL EDITION</span>
+      <span id="liveClock">00:00:00</span>
+      <span>PRICE: 0.00 BTC / FREE OPEN SOURCE</span>
+    </div>
+
+    <div class="title-row">
+      <div class="ear-box">
+        <strong>WEATHER & SYSTEM</strong>
+        DHAKA: 24°C CLEAR • CPU LOAD: <span id="cpuStat">18%</span> • UPTIME: 99.99%
+      </div>
+      <div>
+        <h1 class="paper-name">The Daily Chronicle</h1>
+        <div class="motto">"All the Code That's Fit to Execute — Engineered by diptaisonline"</div>
+      </div>
+      <div class="ear-box">
+        <strong>EDITOR'S DISPATCH</strong>
+        EDITION #04: ZERO WHITESPACE BROADSHEET ARCHITECTURE IN PURE JS.
+      </div>
+    </div>
+  </header>
+
+  <!-- NAVIGATION & INTERACTIVE CONTROLS -->
+  <nav class="nav-strip">
+    <div class="sections" id="filterBar">
+      <button class="btn active" data-cat="all">ALL SECTIONS</button>
+      <button class="btn" data-cat="ai">AI & NEURAL</button>
+      <button class="btn" data-cat="systems">SYSTEMS</button>
+      <button class="btn" data-cat="cyber">CYBERNETICS</button>
+      <button class="btn" data-cat="culture">DEV CULTURE</button>
+    </div>
+    <div class="controls">
+      <button class="btn" id="fontDown">A-</button>
+      <button class="btn" id="fontUp">A+</button>
+      <button class="btn" id="themeToggle">NIGHT INK</button>
+      <button class="btn" id="shuffleNews">SHUFFLE EDITION</button>
+    </div>
+  </nav>
+
+  <!-- MAIN 3-COLUMN DENSE BROADSHEET -->
+  <main class="broadsheet">
+
+    <!-- LEFT COLUMN -->
+    <section class="col col-left" id="leftColumn"></section>
+
+    <!-- CENTER LEAD COLUMN -->
+    <section class="col col-center">
+      <article class="story" data-cat="ai" onclick="openModal('lead')">
+        <div class="kicker">EXCLUSIVE REPORT • FRONT PAGE LEAD</div>
+        <h2 class="lead-headline">AUTONOMOUS CODE ENGINES REWRITE THE RULES OF MODERN WEB ARCHITECTURE</h2>
+        <div class="byline">BY DIPTA BARMAN • SPECIAL CORRESPONDENT • 4 MIN READ</div>
+
+        <div class="halftone-box">
+          <canvas id="artCanvas"></canvas>
+        </div>
+        <div class="caption">FIG 1.1 — LIVE PROCEDURAL WAVEFORM INTERFERENCE GENERATED IN REAL-TIME VIA HTML5 CANVAS.</div>
+
+        <p class="dropcap">
+          In an unprecedented shift across digital newsrooms and engineering labs, static pages are giving way to dense, self-assembling interfaces. By combining procedural graphics, real-time telemetry, and zero-latency DOM manipulation, developers are reclaiming the high-information aesthetic of classic 20th-century broadsheets. Every pixel on this page is dynamically orchestrated without external frameworks.
+        </p>
+      </article>
+
+      <div class="sub-columns" id="centerSubColumns"></div>
+    </section>
+
+    <!-- RIGHT WIDGET & DISPATCH COLUMN -->
+    <aside class="col col-right">
+      <!-- LIVE TICKER WIDGET -->
+      <div class="widget">
+        <div class="widget-title">
+          <span>LIVE TECH INDEX</span>
+          <span>REALTIME</span>
+        </div>
+        <div id="marketList"></div>
+      </div>
+
+      <!-- INTERACTIVE READER POLL -->
+      <div class="widget">
+        <div class="widget-title">
+          <span>READER REFERENDUM</span>
+          <span id="totalVotes">142 VOTES</span>
+        </div>
+        <p style="font-size:0.8rem; margin-bottom:0.5rem; font-weight:600;">Which runtime dominates your daily workflow?</p>
+        <div id="pollBox"></div>
+      </div>
+
+      <!-- RIGHT COLUMN STORIES -->
+      <div id="rightColumn"></div>
+    </aside>
+
+  </main>
+
+  <!-- BOTTOM CLASSIFIEDS & MINI BOXES (FILLS BOTTOM COMPLETELY) -->
+  <section class="classifieds">
+    <div class="ad-box">
+      <h4>CLASSIFIED #01</h4>
+      <p><strong>WANTED:</strong> Clean repositories with zero broken paths. Apply via <code>git push origin main</code>.</p>
+    </div>
+    <div class="ad-box">
+      <h4>CRYPTOGRAPHIC PUZZLE</h4>
+      <p>Decode Base64: <code>Q09ERSBMQUIgIzA0</code> — First solver wins unlimited dark-mode tokens.</p>
+    </div>
+    <div class="ad-box">
+      <h4>SYSTEM NOTICE</h4>
+      <p>All articles on this broadsheet are clickable. Tap any headline to inspect the full wire transmission.</p>
+    </div>
+    <div class="ad-box">
+      <h4>COLOPHON</h4>
+      <p>Typeset in Playfair Display, Lora & JetBrains Mono. Rendered locally at 60 FPS.</p>
+    </div>
+  </section>
+
+  <!-- FULL ARTICLE READER MODAL -->
+  <div class="modal-backdrop" id="articleModal" onclick="closeModal(event)">
+    <div class="modal-paper" onclick="event.stopPropagation()">
+      <div class="modal-header">
+        <span class="kicker" id="modalKicker">WIRE DISPATCH</span>
+        <button class="btn" onclick="document.getElementById('articleModal').style.display='none'">CLOSE [ESC]</button>
+      </div>
+      <h2 id="modalTitle" style="font-family:'Playfair Display',serif; font-size:1.8rem; margin-bottom:0.4rem;"></h2>
+      <div class="byline" id="modalByline"></div>
+      <p id="modalBody" style="font-size:1rem; line-height:1.65; margin-top:0.8rem;"></p>
+    </div>
+  </div>
+
+  <script>
+    // 1. LIVE CLOCK & DATE
+    function updateDateTime() {
+      const now = new Date();
+      const dateOpts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+      document.getElementById('liveDate').textContent = now.toLocaleDateString('en-US', dateOpts).toUpperCase();
+      document.getElementById('liveClock').textContent = now.toTimeString().split(' ')[0] + ' GMT+6';
+      document.getElementById('cpuStat').textContent = Math.floor(12 + Math.random() * 19) + '%';
+    }
+    setInterval(updateDateTime, 1000);
+    updateDateTime();
+
+    // 2. PROCEDURAL HALFTONE WAVE ANIMATION IN LEAD CANVAS
+    const canvas = document.getElementById('artCanvas');
+    const ctx = canvas.getContext('2d');
+    let t = 0;
+
+    function drawHalftone() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      ctx.fillStyle = '#141413';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      const spacing = 10;
+      for (let x = 0; x < canvas.width; x += spacing) {
+        for (let y = 0; y < canvas.height; y += spacing) {
+          const wave = Math.sin(x * 0.03 + t) * Math.cos(y * 0.03 - t) + Math.sin((x + y) * 0.015 + t);
+          const radius = Math.max(0.8, (wave + 2) * 1.6);
+          ctx.beginPath();
+          ctx.arc(x, y, radius, 0, Math.PI * 2);
+          ctx.fillStyle = wave > 0.6 ? '#ef4444' : '#f3efe6';
+          ctx.fill();
+        }
+      }
+      t += 0.04;
+      requestAnimationFrame(drawHalftone);
+    }
+    drawHalftone();
+
+    // 3. NEWS DATABASE
+    const articles = [
+      {
+        id: 'n1', col: 'left', cat: 'systems',
+        kicker: 'KERNEL & SHELL',
+        title: 'Why Terminal Aesthetics Are Dominating Developer Tools',
+        byline: 'BY A. RAHMAN • SYSTEMS DESK',
+        summary: 'Monospace typography and high-contrast borders reduce visual fatigue during 12-hour debugging marathons.',
+        full: 'Across engineering teams worldwide, minimalism has evolved from empty white screens into information-dense, keyboard-driven interfaces. Engineers report up to 30% faster scanning when data is framed inside rigid typographic grids.'
+      },
+      {
+        id: 'n2', col: 'left', cat: 'cyber',
+        kicker: 'SECURITY BRIEF',
+        title: 'Zero-Trust Architectures Become Default for Indie Apps',
+        byline: 'BY S. ISLAM • CYBER BUREAU',
+        summary: 'Even single-file prototypes now enforce strict CSP headers and sandboxed execution contexts.',
+        full: 'Modern browsers ship with powerful isolation primitives. Security researchers emphasize that verifying every external dependency—or writing zero-dependency vanilla JavaScript—remains the strongest defense against supply-chain attacks.'
+      },
+      {
+        id: 'n3', col: 'left', cat: 'culture',
+        kicker: 'OPEN SOURCE',
+        title: 'The 365-Day Commit Streak: Discipline Over Perfection',
+        byline: 'BY LAB ARCHIVE • OPINION',
+        summary: 'Shipping small daily experiments builds deeper intuition than months of passive tutorial watching.',
+        full: 'Every seasoned programmer shares a common trait: an archive of hundreds of small, imperfect scripts. Whether it is a 3D ASCII donut or a color generator, consistent daily shipping compounds into mastery.'
+      },
+      {
+        id: 'n4', col: 'center', cat: 'ai',
+        kicker: 'NEURAL VISION',
+        title: 'Low-Light Image Enhancement Breaks Real-Time Barrier',
+        byline: 'BY RESEARCH DESK • DHAKA',
+        summary: 'Lightweight convolutional pipelines now restore nocturnal frames at 60fps on consumer GPUs.',
+        full: 'Recent breakthroughs in Retinex-inspired neural networks allow edge devices to recover shadow detail without amplifying sensor noise, unlocking new possibilities in autonomous navigation and night-vision telemetry.'
+      },
+      {
+        id: 'n5', col: 'center', cat: 'systems',
+        kicker: 'WEB STANDARDS',
+        title: 'Vanilla JavaScript Outperforms Bloated Bundles on Mobile',
+        byline: 'BY PERF LABS • BENCHMARK',
+        summary: 'Direct DOM manipulation eliminates hydration overhead and delivers instant First Contentful Paint.',
+        full: 'Benchmarks conducted on mid-tier devices demonstrate that zero-build HTML/JS applications boot up to 8x faster than multi-megabyte single-page frameworks, proving that simplicity scales.'
+      },
+      {
+        id: 'n6', col: 'right', cat: 'cyber',
+        kicker: 'PROTOCOL',
+        title: 'GitHub Pages Edge Caching Explained in 60 Seconds',
+        byline: 'BY INFRA TEAM',
+        summary: 'Understanding CDN propagation delays prevents false 404 alarms during rapid deployments.',
+        full: 'When a commit hits the main branch, GitHub Actions builds the static artifact and distributes it across global edge nodes. Hard-refreshing bypasses local browser caches to fetch the newest build immediately.'
+      },
+      {
+        id: 'n7', col: 'right', cat: 'culture',
+        kicker: 'DESIGN NOTES',
+        title: 'Swiss Grid Systems Meet 19th-Century Broadsheets',
+        byline: 'BY TYPOGRAPHY GUILD',
+        summary: 'Hairline borders and serif headlines create natural hierarchy without heavy drop shadows.',
+        full: 'Print designers solved information overload centuries ago using multi-column grids, drop caps, and strict typographic scale. Bringing those rules to CSS Grid yields timeless digital layouts.'
+      }
+    ];
+
+    const leadStory = {
+      kicker: 'EXCLUSIVE REPORT • FRONT PAGE LEAD',
+      title: 'AUTONOMOUS CODE ENGINES REWRITE THE RULES OF MODERN WEB ARCHITECTURE',
+      byline: 'BY DIPTA BARMAN • SPECIAL CORRESPONDENT',
+      full: 'In an unprecedented shift across digital newsrooms and engineering labs, static pages are giving way to dense, self-assembling interfaces. By combining procedural graphics, real-time telemetry, and zero-latency DOM manipulation, developers are reclaiming the high-information aesthetic of classic 20th-century broadsheets. Every pixel on this page is dynamically orchestrated in pure JavaScript without external frameworks.'
+    };
+
+    function renderArticles(filter = 'all') {
+      const left = document.getElementById('leftColumn');
+      const center = document.getElementById('centerSubColumns');
+      const right = document.getElementById('rightColumn');
+      left.innerHTML = '';
+      center.innerHTML = '';
+      right.innerHTML = '';
+
+      const filtered = filter === 'all' ? articles : articles.filter(a => a.cat === filter);
+
+      filtered.forEach((art, idx) => {
+        const html = `
+          <article class="story" onclick="openModal('${art.id}')">
+            <div class="kicker">${art.kicker}</div>
+            <h3 class="sub-headline">${art.title}</h3>
+            <div class="byline">${art.byline}</div>
+            <p>${art.summary}</p>
+          </article>
+        `;
+        if (art.col === 'left') left.innerHTML += html;
+        else if (art.col === 'center') center.innerHTML += `<div>${html}</div>`;
+        else right.innerHTML += html;
+      });
+    }
+    renderArticles();
+
+    // 4. CATEGORY FILTERS & SHUFFLE
+    document.querySelectorAll('#filterBar .btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#filterBar .btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderArticles(btn.dataset.cat);
+      });
+    });
+
+    document.getElementById('shuffleNews').addEventListener('click', () => {
+      articles.sort(() => Math.random() - 0.5);
+      renderArticles('all');
+    });
+
+    // 5. FONT SCALE & NIGHT INK MODE
+    let scale = 1;
+    document.getElementById('fontUp').onclick = () => {
+      scale = Math.min(1.25, scale + 0.05);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    };
+    document.getElementById('fontDown').onclick = () => {
+      scale = Math.max(0.85, scale - 0.05);
+      document.documentElement.style.setProperty('--font-scale', scale);
+    };
+    document.getElementById('themeToggle').onclick = (e) => {
+      document.body.classList.toggle('dark-ink');
+      e.target.textContent = document.body.classList.contains('dark-ink') ? 'DAY PAPER' : 'NIGHT INK';
+    };
+
+    // 6. LIVE SIMULATED MARKET INDEX
+    const tickers = [
+      { sym: 'JS/DOM', val: 4820.50 },
+      { sym: 'PY/3D', val: 1942.10 },
+      { sym: 'GPU/AI', val: 9310.80 },
+      { sym: 'GIT/SYNC', val: 764.25 }
+    ];
+
+    function updateMarkets() {
+      const box = document.getElementById('marketList');
+      box.innerHTML = tickers.map(item => {
+        const delta = (Math.random() - 0.48) * 12;
+        item.val = Math.max(10, item.val + delta);
+        const cls = delta >= 0 ? 'up' : 'down';
+        const sign = delta >= 0 ? '+' : '';
+        return `<div class="market-row">
+          <span>${item.sym}</span>
+          <span>${item.val.toFixed(2)}</span>
+          <span class="${cls}">${sign}${delta.toFixed(2)}%</span>
+        </div>`;
+      }).join('');
+    }
+    updateMarkets();
+    setInterval(updateMarkets, 2500);
+
+    // 7. INTERACTIVE POLL
+    const pollData = [
+      { label: 'Vanilla JS + HTML5 Canvas', votes: 68 },
+      { label: 'Python + Terminal Scripts', votes: 49 },
+      { label: 'React + TypeScript Stack', votes: 25 }
+    ];
+
+    function renderPoll() {
+      const total = pollData.reduce((s, p) => s + p.votes, 0);
+      document.getElementById('totalVotes').textContent = `${total} VOTES`;
+      document.getElementById('pollBox').innerHTML = pollData.map((p, i) => {
+        const pct = Math.round((p.votes / total) * 100);
+        return `<button class="poll-option" onclick="vote(${i})">
+          ${p.label} — <strong>${pct}%</strong>
+        </button>`;
+      }).join('');
+    }
+    window.vote = (idx) => {
+      pollData[idx].votes++;
+      renderPoll();
+    };
+    renderPoll();
+
+    // 8. FULL ARTICLE MODAL
+    window.openModal = (id) => {
+      const item = id === 'lead' ? leadStory : articles.find(a => a.id === id);
+      if (!item) return;
+      document.getElementById('modalKicker').textContent = item.kicker;
+      document.getElementById('modalTitle').textContent = item.title;
+      document.getElementById('modalByline').textContent = item.byline;
+      document.getElementById('modalBody').textContent = item.full;
+      document.getElementById('articleModal').style.display = 'flex';
+    };
+
+    window.closeModal = (e) => {
+      if (e.target.id === 'articleModal') {
+        document.getElementById('articleModal').style.display = 'none';
+      }
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') document.getElementById('articleModal').style.display = 'none';
+    });
+  </script>
+</body>
+</html>
