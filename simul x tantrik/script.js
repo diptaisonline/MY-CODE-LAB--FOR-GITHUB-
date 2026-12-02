@@ -1,4 +1,4 @@
-// 1. 8 Characters Data Mapped to model-1.jpg through model-8.jpg
+// 1. 8 Characters Data
 const characters = [
   {
     name: "Ethan Winters",
@@ -76,7 +76,6 @@ const characters = [
 
 let currentIndex = 0;
 
-// DOM Elements
 const charName = document.getElementById("char-name");
 const charRole = document.getElementById("char-role");
 const charDesc = document.getElementById("char-desc");
@@ -89,17 +88,14 @@ const charCounter = document.getElementById("char-counter");
 const thumbsContainer = document.getElementById("char-thumbs");
 const sceneStrip = document.getElementById("scene-strip");
 
-// Render Thumbnails (8 Circles + Right Side Strip)
 function initSelectors() {
   characters.forEach((char, idx) => {
-    // Bottom Circular Button
     const circle = document.createElement("div");
     circle.className = `thumb-circle ${idx === 0 ? "active" : ""}`;
     circle.innerHTML = `<img src="${char.img}" alt="${char.name}" />`;
     circle.addEventListener("click", () => selectCharacter(idx));
     thumbsContainer.appendChild(circle);
 
-    // Right Vertical Strip (first 5)
     if (idx < 5) {
       const stripItem = document.createElement("div");
       stripItem.className = `scene-thumb ${idx === 0 ? "active" : ""}`;
@@ -115,7 +111,6 @@ function selectCharacter(index) {
   currentIndex = index;
   const data = characters[index];
 
-  // Smooth fade transition
   modelFrame.style.opacity = "0.15";
   modelFrame.style.transform = "scale(0.96)";
 
@@ -133,7 +128,6 @@ function selectCharacter(index) {
     modelFrame.style.transform = "scale(1)";
   }, 220);
 
-  // Update active classes
   document.querySelectorAll(".thumb-circle").forEach((el, i) => {
     el.classList.toggle("active", i === index);
   });
@@ -143,44 +137,50 @@ function selectCharacter(index) {
 }
 
 document.getElementById("next-char-btn").addEventListener("click", () => {
-  const next = (currentIndex + 1) % characters.length;
-  selectCharacter(next);
+  selectCharacter((currentIndex + 1) % characters.length);
 });
 
 initSelectors();
 
-// 2. Background Horror Music Control with Smooth Fade-In
+// 2. Background Horror Music Playlist (2 Tracks Auto-Cycle)
+const playlist = [
+  "./music/horror-1.mp3",
+  "./music/horror-2.mp3"
+];
+
+let currentTrack = 0;
+let isPlaying = false;
+
 const bgMusic = document.getElementById("bg-music");
 const introGate = document.getElementById("intro-gate");
 const enterBtn = document.getElementById("enter-btn");
 const musicToggle = document.getElementById("music-toggle");
+const nextTrackBtn = document.getElementById("next-track-btn");
 const eqBars = document.getElementById("eq-bars");
 const musicLabel = document.getElementById("music-label");
 
-let isPlaying = false;
+function playTrack(index, targetVol = 0.65) {
+  currentTrack = index % playlist.length;
+  bgMusic.src = playlist[currentTrack];
+  bgMusic.volume = targetVol;
 
-function fadeInAudio(audio, targetVol = 0.55) {
-  audio.volume = 0;
-  audio.play().then(() => {
+  bgMusic.play().then(() => {
     isPlaying = true;
     eqBars.classList.add("playing");
-    musicLabel.textContent = "SOUND ON";
-    const fade = setInterval(() => {
-      if (audio.volume < targetVol - 0.03) {
-        audio.volume += 0.03;
-      } else {
-        audio.volume = targetVol;
-        clearInterval(fade);
-      }
-    }, 100);
-  }).catch(() => {
-    musicLabel.textContent = "SOUND OFF";
+    musicLabel.textContent = `TRACK ${currentTrack + 1}`;
+  }).catch((err) => {
+    console.log("Audio play error:", err);
+    musicLabel.textContent = "CLICK PLAY";
   });
 }
 
+bgMusic.addEventListener("ended", () => {
+  playTrack(currentTrack + 1);
+});
+
 enterBtn.addEventListener("click", () => {
   introGate.classList.add("hidden");
-  fadeInAudio(bgMusic, 0.55);
+  playTrack(0);
 });
 
 musicToggle.addEventListener("click", () => {
@@ -188,10 +188,14 @@ musicToggle.addEventListener("click", () => {
     bgMusic.pause();
     isPlaying = false;
     eqBars.classList.remove("playing");
-    musicLabel.textContent = "SOUND OFF";
+    musicLabel.textContent = "MUTED";
   } else {
-    fadeInAudio(bgMusic, 0.55);
+    playTrack(currentTrack);
   }
+});
+
+nextTrackBtn.addEventListener("click", () => {
+  playTrack(currentTrack + 1);
 });
 
 // 3. Playable Locations Carousel
@@ -223,7 +227,7 @@ document.getElementById("close-modal").addEventListener("click", () => {
   modal.classList.remove("open");
 });
 
-// 5. Floating Ash / Fog Particles on Canvas
+// 5. Floating Ash / Fog Particles
 const canvas = document.getElementById("dust-canvas");
 const ctx = canvas.getContext("2d");
 let particles = [];
