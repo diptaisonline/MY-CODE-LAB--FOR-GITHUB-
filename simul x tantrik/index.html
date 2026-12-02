@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RESIDENT EVIL VILLAGE | Survival Horror</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Montserrat:wght@300;400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background Horror Audio -->
+  <audio id="bg-music" loop preload="auto">
+    <source src="./music/horror-bg.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Cinematic Intro Overlay (To bypass browser autoplay block & immerse user) -->
+  <div id="intro-gate" class="intro-gate">
+    <div class="intro-content">
+      <p class="intro-sub">SURVIVAL HORROR EXPERIENCE</p>
+      <h1 class="intro-title">GAZIPURA 27</h1>
+      <button id="enter-btn" class="btn-outline">ENTER THE VILLAGE</button>
+      <span class="intro-hint">Headphones &amp; Sound Recommended</span>
+    </div>
+  </div>
+
+  <!-- Floating Ash/Dust Canvas -->
+  <canvas id="dust-canvas"></canvas>
+
+  <!-- Navigation Bar -->
+  <header class="navbar">
+    <div class="nav-logo">G27</div>
+    <nav class="nav-links">
+      <a href="#hero">HOME</a>
+      <a href="#characters">CHARACTERS</a>
+      <a href="#editions">EDITIONS</a>
+      <a href="#locations">LOCATIONS</a>
+    </nav>
+    <div class="nav-actions">
+      <button id="music-toggle" class="music-btn" title="Toggle Horror Ambience">
+        <span class="eq-bars" id="eq-bars">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span id="music-label">SOUND ON</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- SECTION 1: HERO -->
+  <section id="hero" class="hero-section">
+    <div class="hero-bg" style="background-image: url('./images/house-bg.jpg');"></div>
+    <div class="hero-vignette"></div>
+
+    <div class="hero-center">
+      <h1 class="glitch-title" data-text="VILLAGE">G27 X VILLAGE</h1>
+      <h2 class="hero-subtitle">RESIDENT EVIL<span>™</span></h2>
+      <p class="hero-release">AVAILABLE NOW &bull; NEXT-GEN SURVIVAL HORROR &bull; SHIMUL TANTRICK</p>
+      <a href="#editions" class="btn-outline">ORDER NOW</a>
+    </div>
+
+    <div class="hero-bottom-bar">
+      <div class="brand-mark">CAPCOM</div>
+      <div class="platforms">
+        <span>PS5</span> &bull; <span>PS4</span> &bull; <span>XBOX SERIES X|S</span> &bull; <span>PC STEAM</span>
+      </div>
+      <div class="pegi-badge">
+        <span class="pegi-num">18</span>
+        <span class="pegi-text">PEGI</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: ADVANCED CHARACTER SHOWCASE (8 Models) -->
+  <section id="characters" class="character-section">
+    <div class="char-backdrop" style="background-image: url('./images/house-bg.jpg');"></div>
+    <div class="char-overlay"></div>
+
+    <div class="char-container">
+      <!-- Left Info Panel -->
+      <div class="char-info fade-element" id="char-info">
+        <span class="char-role" id="char-role">PROTAGONIST</span>
+        <h2 class="char-name" id="char-name">Ethan Winters</h2>
+        <p class="char-desc" id="char-desc">
+          A family man thrown into a living nightmare. In a desperate search for his kidnapped daughter, Ethan faces grotesque monstrosities inside a snow-covered European village.
+        </p>
+        <div class="char-stats">
+          <div class="stat-box">
+            <span class="stat-label">THREAT LEVEL</span>
+            <span class="stat-val" id="char-threat">HIGH</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">TERRITORY</span>
+            <span class="stat-val" id="char-zone">THE VILLAGE</span>
+          </div>
+        </div>
+        <button class="btn-outline small" id="next-char-btn">NEXT DOSSIER &rarr;</button>
+      </div>
+
+      <!-- Center Blended Model Showcase (Works with non-transparent images) -->
+      <div class="char-stage">
+        <div class="model-frame" id="model-frame">
+          <img id="char-main-img" src="./images/model-1.jpg" alt="Character Model" />
+          <div class="model-edge-blend"></div>
+        </div>
+        <div class="char-caption" id="char-quote">
+          "Why does everyone keep dying on me...?"
+        </div>
+      </div>
+
+      <!-- Right Vertical Scene Thumbnails -->
+      <div class="scene-strip" id="scene-strip">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+
+    <!-- Bottom 8 Circular Character Selectors -->
+    <div class="char-selector-bar">
+      <div class="selector-label">SELECT SUBJECT DOSSIER (<span id="char-counter">01 / 08</span>)</div>
+      <div class="char-thumbs" id="char-thumbs">
+        <!-- 8 circular thumbnails injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: EDITIONS -->
+  <section id="editions" class="editions-section">
+    <div class="editions-bg" style="background-image: url('./images/house-bg.jpg');"></div>
+    <div class="editions-overlay"></div>
+
+    <div class="section-header">
+      <h2 class="section-title">EDITIONS</h2>
+      <p class="section-sub">Choose your survival pack</p>
+    </div>
+
+    <div class="editions-grid">
+      <!-- Standard -->
+      <div class="edition-card">
+        <div class="card-cover">
+          <img src="./images/model-1.jpg" alt="Standard Edition" />
+          <div class="cover-fade"></div>
+          <span class="cover-badge">STANDARD</span>
+        </div>
+        <div class="card-body">
+          <h3>Standard Edition</h3>
+          <ul>
+            <li>Resident Evil Village Base Game</li>
+            <li>Resident Evil Re:Verse Access</li>
+            <li>Mr. Raccoon Weapon Charm</li>
+            <li>Survival Resources Pack</li>
+          </ul>
+          <div class="card-footer">
+            <span class="price">$39.99 USD</span>
+            <button class="btn-outline small buy-trigger" data-edition="Standard Edition">BUY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Deluxe (Featured) -->
+      <div class="edition-card featured">
+        <div class="card-cover">
+          <img src="./images/model-2.jpg" alt="Deluxe Edition" />
+          <div class="cover-fade"></div>
+          <span class="cover-badge gold">DELUXE</span>
+        </div>
+        <div class="card-body">
+          <h3>Deluxe Edition</h3>
+          <ul>
+            <li>Resident Evil Village Base Game</li>
+            <li>Trauma Pack DLC Bundle</li>
+            <li>Samurai Edge - AW Model-01</li>
+            <li>Max Difficulty "Village of Shadows"</li>
+          </ul>
+          <div class="card-footer">
+            <span class="price">$49.99 USD</span>
+            <button class="btn-outline small buy-trigger" data-edition="Deluxe Edition">BUY</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Complete -->
+      <div class="edition-card">
+        <div class="card-cover">
+          <img src="./images/model-3.jpg" alt="Complete Edition" />
+          <div class="cover-fade"></div>
+          <span class="cover-badge">GOLD EDITION</span>
+        </div>
+        <div class="card-body">
+          <h3>Complete Gold Edition</h3>
+          <ul>
+            <li>Full Game + Winters' Expansion</li>
+            <li>Third-Person Mode Included</li>
+            <li>The Mercenaries Additional Orders</li>
+            <li>Shadows of Rose Story DLC</li>
+          </ul>
+          <div class="card-footer">
+            <span class="price">$59.99 USD</span>
+            <button class="btn-outline small buy-trigger" data-edition="Complete Gold Edition">BUY</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: PLAYABLE LOCATIONS -->
+  <section id="locations" class="locations-section">
+    <div class="locations-wrapper">
+      <div class="loc-intro">
+        <h2 class="section-title align-left">Playable Locations</h2>
+        <p>
+          Explore a cursed Gazipura 27 shrouded in snow and dread. Every estate hides twisted lords, locked chambers, and ancient secrets waiting in the dark.
+        </p>
+        <div class="loc-controls">
+          <button id="loc-prev" class="arrow-btn">&larr;</button>
+          <button id="loc-next" class="arrow-btn">&rarr;</button>
+        </div>
+      </div>
+
+      <div class="loc-track-window">
+        <div class="loc-track" id="loc-track">
+          <div class="loc-card">
+            <div class="loc-img-wrap">
+              <img src="./images/house-bg.jpg" alt="Casa Beneviento" />
+            </div>
+            <h4>House Beneviento</h4>
+            <span>Psychological Nightmare</span>
+          </div>
+          <div class="loc-card">
+            <div class="loc-img-wrap">
+              <img src="./images/model-4.jpg" alt="Castle Dimitrescu" />
+            </div>
+            <h4>Castle Dimitrescu</h4>
+            <span>Gothic Blood Fortress</span>
+          </div>
+          <div class="loc-card">
+            <div class="loc-img-wrap">
+              <img src="./images/model-5.jpg" alt="Moreau Reservoir" />
+            </div>
+            <h4>Moreau's Reservoir</h4>
+            <span>Sunken Abomination</span>
+          </div>
+          <div class="loc-card">
+            <div class="loc-img-wrap">
+              <img src="./images/model-6.jpg" alt="Heisenberg Factory" />
+            </div>
+            <h4>Heisenberg's Factory</h4>
+            <span>Subterranean Foundry</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>&copy; DIPTA BARMAN X 2026 SURVIVAL HORROR SHOWCASE &bull; DESIGNED FOR DARK ATMOSPHERES</p>
+  </footer>
+
+  <!-- Order Modal -->
+  <div id="order-modal" class="modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Deluxe Edition</h3>
+      <p>Added to your survival requisition list. Prepare to enter the village.</p>
+      <button id="close-modal" class="btn-outline small">CLOSE</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
