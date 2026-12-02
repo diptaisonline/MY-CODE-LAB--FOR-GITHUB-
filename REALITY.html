@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>REALITY.exe</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Space+Grotesk:wght@700&display=swap');
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #080808;
+  color: white;
+  font-family: 'Space Mono', monospace;
+  overflow: hidden;
+  transition: background .2s;
+}
+
+#noise {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: .09;
+  z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E");
+}
+
+#app {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 20px;
+}
+
+.tag {
+  color: #ff3131;
+  font-size: 11px;
+  letter-spacing: 5px;
+}
+
+h1 {
+  font: 700 clamp(55px, 12vw, 140px) 'Space Grotesk';
+  margin: 20px 0;
+  line-height: .9;
+  letter-spacing: -7px;
+  animation: distort 4s infinite;
+}
+
+@keyframes distort {
+  0%, 90%, 100% { transform: skew(0); }
+  92% { transform: skew(8deg); }
+  94% { transform: skew(-8deg); }
+}
+
+#message {
+  color: #999;
+  font-size: 13px;
+  min-height: 50px;
+  line-height: 2;
+}
+
+button {
+  margin-top: 25px;
+  padding: 16px 28px;
+  color: white;
+  background: #ff3131;
+  border: 0;
+  font: bold 12px 'Space Mono';
+  letter-spacing: 2px;
+  transition: .2s;
+}
+
+button:hover {
+  background: white;
+  color: black;
+  transform: rotate(-2deg) scale(1.1);
+}
+
+#counter {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  color: #ff3131;
+  font-size: 12px;
+}
+
+#bottom {
+  position: fixed;
+  bottom: 25px;
+  left: 25px;
+  color: #555;
+  font-size: 10px;
+}
+
+#warning {
+  position: fixed;
+  inset: 0;
+  background: red;
+  color: black;
+  display: none;
+  place-content: center;
+  text-align: center;
+  font: bold clamp(25px, 6vw, 60px) 'Space Mono';
+  z-index: 20;
+}
+
+#warning button {
+  background: black;
+  color: white;
+}
+
+.glitch-mode {
+  animation: shake .1s infinite;
+}
+
+@keyframes shake {
+  0% { transform: translate(3px, 2px); }
+  50% { transform: translate(-3px, -2px); }
+  100% { transform: translate(2px, -3px); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="noise"></div>
+
+<div id="counter">REALITY: 100%</div>
+
+<div id="app">
+
+  <div class="tag">[ EXPERIMENT 002 // DO NOT TRUST ]</div>
+
+  <h1 id="title">ARE YOU<br>REAL?</h1>
+
+  <p id="message">
+    We have been waiting for you.<br>
+    আমরা জানতাম তুমি আসবে।
+  </p>
+
+  <button onclick="breakReality()">
+    QUESTION REALITY ↗
+  </button>
+
+</div>
+
+<div id="bottom">
+  SYSTEM WATCHING YOU // 2026
+</div>
+
+<div id="warning">
+  REALITY HAS STOPPED RESPONDING.
+  <br>
+  <button onclick="restoreReality()">TRY TO ESCAPE</button>
+</div>
+
+<script>
+
+let count = 0;
+
+const messages = [
+  "Are you sure this is your first visit?",
+  "তুমি কি সত্যিই নিজের জীবন control করো?",
+  "Your browser knows more than you think.",
+  "Somewhere, someone is thinking about you.",
+  "ERROR: Your existence is questionable.",
+  "Why are you still here? 💀",
+  "Maybe the real bug is YOU.",
+  "You weren't supposed to find this.",
+  "Reality.exe has entered a weird state."
+];
+
+function breakReality() {
+
+  count++;
+
+  document.getElementById("counter").innerText =
+    "REALITY: " + Math.max(0, 100 - count * 13) + "%";
+
+  document.getElementById("message").innerText =
+    messages[Math.floor(Math.random() * messages.length)];
+
+  document.getElementById("title").innerHTML =
+    count % 2 === 0 ? "WHO ARE<br>YOU?" : "WAKE<br>UP.";
+
+  document.body.style.background =
+    count % 2 === 0 ? "#160000" : "#080808";
+
+  if (count >= 7) {
+    document.getElementById("warning").style.display = "grid";
+    document.body.classList.add("glitch-mode");
+  }
+
+}
+
+function restoreReality() {
+
+  count = 0;
+
+  document.getElementById("warning").style.display = "none";
+  document.body.classList.remove("glitch-mode");
+
+  document.body.style.background = "#080808";
+
+  document.getElementById("title").innerHTML = "ARE YOU<br>REAL?";
+
+  document.getElementById("message").innerHTML =
+    "Reality restored. কিন্তু তুমি কি নিশ্চিত?";
+
+  document.getElementById("counter").innerText = "REALITY: 100%";
+}
+
+// Random text distortion
+setInterval(() => {
+
+  if (Math.random() > .85) {
+    document.title = "YOU ARE BEING WATCHED.";
+  } else {
+    document.title = "REALITY.exe";
+  }
+
+}, 2500);
+
+// Secret: press SPACE 5 times
+let spaces = 0;
+
+document.addEventListener("keydown", e => {
+
+  if (e.code === "Space") {
+    spaces++;
+
+    if (spaces >= 5) {
+      document.getElementById("message").innerText =
+        "SECRET UNLOCKED: তুমি অনেক দূর চলে এসেছো।";
+      spaces = 0;
+    }
+  }
+
+});
+
+</script>
+
+</body>
+</html>
