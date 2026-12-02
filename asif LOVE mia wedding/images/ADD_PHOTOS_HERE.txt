@@ -1,0 +1,4 @@
+Add your photos here with these exact filenames:
+hero-couple.jpg (PHOTO 01 - hero cover)
+story-couple.jpg (PHOTO 02 - our story)
+rsvp-couple.jpg (PHOTO 03 - RSVP section)

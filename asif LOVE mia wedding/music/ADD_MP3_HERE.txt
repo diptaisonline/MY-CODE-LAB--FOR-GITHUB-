@@ -1,0 +1,2 @@
+Add MP3 files named song-01.mp3, song-02.mp3, song-03.mp3.
+Edit titles and filenames in script.js if needed.
