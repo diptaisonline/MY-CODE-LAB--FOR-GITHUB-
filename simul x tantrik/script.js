@@ -249,6 +249,7 @@ for (let i = 0; i < 45; i++) {
   });
 }
 
+
 function animateDust() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
   ctx.fillStyle = "rgba(220, 210, 200, 0.5)";
