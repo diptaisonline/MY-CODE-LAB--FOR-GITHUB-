@@ -1,0 +1,409 @@
+:root {
+  --bg-abyss: #06060c;
+  --panel-surface: #0e101d;
+  --panel-border: #232742;
+  --neon-pink: #ff2a6d;
+  --neon-cyan: #05d9e8;
+  --neon-gold: #facc15;
+  --neon-violet: #a855f7;
+  --text-light: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-abyss);
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(255, 42, 109, 0.14), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(5, 217, 232, 0.14), transparent 40%),
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 32px 32px, 32px 32px;
+  color: var(--text-light);
+  font-family: 'Montserrat', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.anime-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* TOP HUD HEADER */
+.hud-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.9rem 1.5rem;
+  background: rgba(14, 16, 29, 0.94);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.hud-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.jp-badge {
+  background: var(--neon-pink);
+  color: #fff;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 900;
+  padding: 0.25rem 0.65rem;
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0% 100%);
+  box-shadow: 0 0 16px rgba(255, 42, 109, 0.55);
+}
+
+.hud-brand h1 {
+  font-size: 1.05rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.hud-metrics {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.metric-box {
+  background: #080912;
+  border: 1px solid var(--panel-border);
+  padding: 0.35rem 0.75rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.73rem;
+  color: var(--text-muted);
+}
+
+.metric-box strong {
+  color: var(--neon-cyan);
+}
+
+/* 3-COLUMN BATTLE ARENA */
+.battle-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 350px 1fr 340px;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+}
+
+@media (max-width: 1120px) {
+  .battle-grid { grid-template-columns: 1fr 1fr; }
+  .log-panel { grid-column: 1 / -1; }
+}
+
+@media (max-width: 740px) {
+  .battle-grid { grid-template-columns: 1fr; }
+}
+
+.panel {
+  background: var(--panel-surface);
+  border: 1px solid var(--panel-border);
+  border-radius: 6px;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--panel-border);
+  padding-bottom: 0.55rem;
+  margin-bottom: 0.85rem;
+}
+
+.rank-tag {
+  color: var(--neon-gold);
+}
+
+/* ANIME 3D CHARACTER CARD */
+.char-card {
+  position: relative;
+  border-radius: 12px;
+  padding: 1.1rem;
+  border: 2px solid var(--neon-pink);
+  background: linear-gradient(150deg, #1b1026 0%, #2d112b 48%, #090a14 100%);
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.8);
+  transition: transform 0.14s ease-out, border-color 0.3s;
+}
+
+.char-card.shadow {
+  border-color: var(--neon-violet);
+  background: linear-gradient(150deg, #151029 0%, #2e1065 48%, #090a14 100%);
+}
+
+.char-card.cryo {
+  border-color: var(--neon-cyan);
+  background: linear-gradient(150deg, #0b1e2d 0%, #0e7490 48%, #090a14 100%);
+}
+
+.char-card.volt {
+  border-color: var(--neon-gold);
+  background: linear-gradient(150deg, #241d0b 0%, #a16207 48%, #090a14 100%);
+}
+
+.kanji-watermark {
+  position: absolute;
+  right: 10px;
+  top: 28px;
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 5.5rem;
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.06);
+  pointer-events: none;
+  line-height: 1;
+}
+
+.aura-sweep {
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(120deg, transparent 35%, rgba(255, 255, 255, 0.2) 50%, transparent 65%);
+  animation: auraShine 4s infinite linear;
+  pointer-events: none;
+}
+
+@keyframes auraShine {
+  0% { transform: translateX(-60%) rotate(15deg); }
+  100% { transform: translateX(60%) rotate(15deg); }
+}
+
+.card-meta-top {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--neon-cyan);
+  margin-bottom: 0.6rem;
+}
+
+.avatar-stage {
+  height: 165px;
+  background: rgba(6, 6, 12, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  margin-bottom: 0.75rem;
+}
+
+.magic-circle {
+  position: absolute;
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  border: 2px dashed rgba(255, 255, 255, 0.28);
+  animation: rotateCircle 12s linear infinite;
+}
+
+@keyframes rotateCircle {
+  100% { transform: rotate(360deg); }
+}
+
+.char-name {
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.char-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+  color: var(--neon-pink);
+  margin-bottom: 0.65rem;
+}
+
+.power-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  padding-top: 0.65rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.74rem;
+}
+
+.power-grid div span {
+  display: block;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+}
+
+.roster-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin-top: 0.85rem;
+}
+
+.roster-btn {
+  background: #080912;
+  border: 1px solid var(--panel-border);
+  color: var(--text-muted);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.45rem;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.roster-btn:hover, .roster-btn.active {
+  background: var(--neon-pink);
+  color: #fff;
+  border-color: var(--neon-pink);
+}
+
+/* CENTER: DOMAIN EXPANSION CANVAS & STAT BARS */
+.domain-box {
+  position: relative;
+  height: 245px;
+  background: #06060c;
+  border: 1px solid rgba(5, 217, 232, 0.35);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+canvas#spiritCanvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.domain-overlay {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  color: var(--neon-cyan);
+  background: rgba(6, 6, 12, 0.78);
+  padding: 0.35rem 0.6rem;
+  border: 1px solid rgba(5, 217, 232, 0.25);
+}
+
+.stat-bars {
+  margin-top: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stat-line {
+  display: grid;
+  grid-template-columns: 155px 1fr 42px;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.track {
+  height: 8px;
+  background: #080912;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--neon-pink), var(--neon-cyan));
+  transition: width 0.35s ease;
+}
+
+/* RIGHT: COMBAT TELEMETRY & OVERDRIVE */
+.combat-feed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  flex: 1;
+}
+
+.combat-card {
+  background: #080912;
+  border: 1px solid var(--panel-border);
+  border-left: 3px solid var(--neon-cyan);
+  padding: 0.6rem;
+  border-radius: 4px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.72rem;
+}
+
+.combat-top {
+  display: flex;
+  justify-content: space-between;
+  color: var(--neon-cyan);
+  font-size: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.overdrive-box {
+  margin-top: 0.85rem;
+  background: #080912;
+  border: 1px solid var(--neon-pink);
+  padding: 0.75rem;
+  border-radius: 4px;
+}
+
+.sync-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.76rem;
+  margin-bottom: 0.5rem;
+}
+
+.sync-row strong {
+  color: var(--neon-gold);
+}
+
+.overdrive-btn {
+  width: 100%;
+  padding: 0.65rem;
+  background: linear-gradient(90deg, var(--neon-pink), #be123c);
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 900;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.overdrive-btn:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 0 18px rgba(255, 42, 109, 0.5);
+}
+
+.overdrive-btn.active-od {
+  background: linear-gradient(90deg, #05d9e8, #0284c7);
+  color: #06060c;
+}
