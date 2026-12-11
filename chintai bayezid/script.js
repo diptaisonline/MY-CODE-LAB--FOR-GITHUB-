@@ -159,7 +159,7 @@ function renderDjPortal() {
       <div class="dj-poster">
         <img src="${dj.img}" alt="${dj.name}" />
         <div class="dj-poster-overlay"></div>
-        <span class="dj-club-tag">Nocturne</span>
+        <span class="dj-club-tag">GALAXY</span>
         <div class="dj-poster-caption">
           <h3>${dj.name}</h3>
           <p>${dj.day} &bull; ${dj.date}</p>
