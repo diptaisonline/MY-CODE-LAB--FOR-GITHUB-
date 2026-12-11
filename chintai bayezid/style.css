@@ -1153,4 +1153,61 @@ img {
   .party-card.wide-card .party-img-wrap {
     aspect-ratio: 16 / 10;
   }
+}/* DJ SPLIT MODAL — FULL ORIGINAL PHOTO LEFT, INFO RIGHT (PASTE AT VERY BOTTOM OF style.css) */
+#djModal .modal-card.dj-split-modal {
+  display: grid;
+  grid-template-columns: minmax(270px, 1.05fr) 1fr;
+  max-width: 820px;
+  width: 100%;
+  background: #0d101b;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+#djModal .modal-dj-photo-col {
+  background: #06080f;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+#djModal .modal-dj-img {
+  width: 100%;
+  max-height: 76vh;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+#djModal .modal-body.dj-split-body {
+  padding: 28px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+@media (max-width: 720px) {
+  #djModal .modal-card.dj-split-modal {
+    grid-template-columns: 1fr;
+    max-width: 440px;
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+
+  #djModal .modal-dj-photo-col {
+    border-right: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 14px;
+  }
+
+  #djModal .modal-dj-img {
+    max-height: 46vh;
+  }
+
+  #djModal .modal-body.dj-split-body {
+    padding: 20px;
+  }
 }

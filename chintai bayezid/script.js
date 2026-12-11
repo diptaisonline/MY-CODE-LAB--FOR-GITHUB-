@@ -1,4 +1,4 @@
-// 0. BACKGROUND MUSIC PLAYLIST (music/track1.mp3, music/track2.mp3)
+// 0. BACKGROUND MUSIC PLAYLIST (music/track1.mp4, music/track2.mp4, music/track3.mp4)
 const playlist = [
   { title: "Sumaiya Special", src: "music/track1.mp4" },
   { title: "Cake Special", src: "music/track2.mp4" },
@@ -6,10 +6,14 @@ const playlist = [
 ];
 
 let currentTrackIdx = 0;
+let isBassBoosted = true;
+let failedAttempts = 0;
+
 const bgMusic = document.getElementById("bgMusic");
 const playPauseBtn = document.getElementById("playPauseBtn");
 const trackNameEl = document.getElementById("trackName");
 const eqBars = document.getElementById("eqBars");
+const bassBtn = document.getElementById("bassBtn");
 
 function loadTrack(idx) {
   currentTrackIdx = idx;
@@ -17,44 +21,87 @@ function loadTrack(idx) {
   trackNameEl.textContent = playlist[currentTrackIdx].title;
 }
 
-function enterArena() {
-  document.getElementById("arenaGate").classList.add("entered");
-  document.body.classList.remove("locked");
-
-  loadTrack(0);
-  bgMusic.volume = 0.6;
+function playCurrentTrack() {
+  bgMusic.volume = isBassBoosted ? 1.0 : 0.65;
   bgMusic.play().then(() => {
-    playPauseBtn.innerHTML = "&#10074;&#10074;";
-    eqBars.classList.add("playing");
+    failedAttempts = 0;
+    if (playPauseBtn) playPauseBtn.innerHTML = "&#10074;&#10074;";
+    if (eqBars) eqBars.classList.add("playing");
   }).catch(() => {
-    playPauseBtn.innerHTML = "&#9654;";
-    eqBars.classList.remove("playing");
+    if (failedAttempts < playlist.length - 1) {
+      failedAttempts++;
+      const nextIdx = (currentTrackIdx + 1) % playlist.length;
+      loadTrack(nextIdx);
+      playCurrentTrack();
+    } else {
+      if (playPauseBtn) playPauseBtn.innerHTML = "&#9654;";
+      if (eqBars) eqBars.classList.remove("playing");
+    }
   });
 }
 
+function toggleBassBoost() {
+  isBassBoosted = !isBassBoosted;
+  if (bassBtn) {
+    bassBtn.classList.toggle("active", isBassBoosted);
+  }
+  bgMusic.volume = isBassBoosted ? 1.0 : 0.65;
+}
+
+function enterArena() {
+  if (window.location.hash) {
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+  }
+  window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+
+  const arenaGate = document.getElementById("arenaGate");
+  if (arenaGate) {
+    arenaGate.classList.add("entered");
+  }
+  document.body.classList.remove("locked");
+
+  failedAttempts = 0;
+  if (!bgMusic.getAttribute("src")) {
+    loadTrack(0);
+  }
+  playCurrentTrack();
+}
+
 function toggleMusic() {
+  if (!bgMusic.getAttribute("src")) {
+    loadTrack(currentTrackIdx);
+  }
+
   if (bgMusic.paused) {
-    bgMusic.play();
-    playPauseBtn.innerHTML = "&#10074;&#10074;";
-    eqBars.classList.add("playing");
+    playCurrentTrack();
   } else {
     bgMusic.pause();
-    playPauseBtn.innerHTML = "&#9654;";
-    eqBars.classList.remove("playing");
+    if (playPauseBtn) playPauseBtn.innerHTML = "&#9654;";
+    if (eqBars) eqBars.classList.remove("playing");
   }
 }
 
 function nextTrack() {
+  failedAttempts = 0;
   const nextIdx = (currentTrackIdx + 1) % playlist.length;
   loadTrack(nextIdx);
-  bgMusic.play();
-  playPauseBtn.innerHTML = "&#10074;&#10074;";
-  eqBars.classList.add("playing");
+  playCurrentTrack();
 }
+
+bgMusic.addEventListener("error", () => {
+  if (failedAttempts < playlist.length - 1) {
+    failedAttempts++;
+    const nextIdx = (currentTrackIdx + 1) % playlist.length;
+    loadTrack(nextIdx);
+    playCurrentTrack();
+  }
+});
 
 bgMusic.addEventListener("ended", nextTrack);
 
-// 1. DJ PORTAL DATA (images/dj1.jpg to images/dj3.jpg)
+// 1. DJ PORTAL DATA (images/dj1.jpeg to images/dj3.jpeg)
 const djLineup = [
   {
     id: 1,
@@ -88,7 +135,7 @@ const djLineup = [
   }
 ];
 
-// 2. PARTY PICTURES DATA (images/1.jpg to images/9.jpg)
+// 2. PARTY PICTURES DATA (images/1.jpeg to images/10.jpeg)
 const partyPhotos = [
   { id: 1, title: "Main Floor Sparklers", img: "images/1.jpeg" },
   { id: 2, title: "VIP Booth Toast", img: "images/2.jpeg" },
@@ -106,6 +153,7 @@ let currentLightboxIdx = 0;
 
 function renderDjPortal() {
   const grid = document.getElementById("djGrid");
+  if (!grid) return;
   grid.innerHTML = djLineup.map((dj) => `
     <article class="dj-card reveal" onclick="openDjModal(${dj.id})">
       <div class="dj-poster">
@@ -130,6 +178,7 @@ function renderDjPortal() {
 
 function renderPartyGallery() {
   const grid = document.getElementById("partyGalleryGrid");
+  if (!grid) return;
   grid.innerHTML = partyPhotos.map((p, idx) => {
     const numLabel = p.id < 10 ? `0${p.id}` : `${p.id}`;
     return `
@@ -149,17 +198,23 @@ function renderPartyGallery() {
 const hamburgerBtn = document.getElementById("hamburgerBtn");
 const mobileDrawer = document.getElementById("mobileDrawer");
 
-hamburgerBtn.addEventListener("click", () => {
-  mobileDrawer.classList.toggle("open");
-});
+if (hamburgerBtn && mobileDrawer) {
+  hamburgerBtn.addEventListener("click", () => {
+    mobileDrawer.classList.toggle("open");
+  });
+}
 
 function closeMobileMenu() {
-  mobileDrawer.classList.remove("open");
+  if (mobileDrawer) {
+    mobileDrawer.classList.remove("open");
+  }
 }
 
 window.addEventListener("scroll", () => {
   const navbar = document.getElementById("navbar");
-  navbar.classList.toggle("scrolled", window.scrollY > 40);
+  if (navbar) {
+    navbar.classList.toggle("scrolled", window.scrollY > 40);
+  }
 });
 
 function openDjModal(id) {
@@ -241,7 +296,11 @@ function initScrollReveal() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
+  if ("scrollRestoration" in history) {
+    history.scrollRestoration = "manual";
+  }
   document.body.classList.add("locked");
+  loadTrack(0);
   renderDjPortal();
   renderPartyGallery();
   initScrollReveal();

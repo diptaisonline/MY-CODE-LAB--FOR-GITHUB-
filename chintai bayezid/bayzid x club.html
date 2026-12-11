@@ -214,11 +214,16 @@
   </footer>
 
   <!-- DJ DETAILS MODAL -->
+ <!-- DJ DETAILS MODAL (LEFT FULL PHOTO / RIGHT DETAILS) -->
   <div class="modal-backdrop" id="djModal">
-    <div class="modal-card">
+    <div class="modal-card dj-split-modal">
       <button class="modal-close" onclick="closeDjModal()">&times;</button>
-      <img id="djModalImg" src="" alt="DJ Portrait" class="modal-dj-img" />
-      <div class="modal-body">
+
+      <div class="modal-dj-photo-col">
+        <img id="djModalImg" src="" alt="DJ Portrait" class="modal-dj-img" />
+      </div>
+
+      <div class="modal-body dj-split-body">
         <div class="modal-meta">
           <span id="djModalGenre"></span>
           <span id="djModalDate"></span>
