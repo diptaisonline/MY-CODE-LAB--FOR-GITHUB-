@@ -49,11 +49,16 @@ img {
 }
 
 /* 0. ENTER THE ARENA SPLASH GATE */
+/* 0. ENTER THE ARENA SPLASH GATE — DEEP DARK OVERLAY */
 .arena-gate {
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: radial-gradient(circle at center, rgba(153, 27, 27, 0.38) 0%, #050507 75%);
+  background:
+    radial-gradient(circle at center, rgba(127, 29, 29, 0.22) 0%, rgba(4, 4, 6, 0.96) 72%),
+    rgba(4, 4, 6, 0.94);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
   justify-content: center;
