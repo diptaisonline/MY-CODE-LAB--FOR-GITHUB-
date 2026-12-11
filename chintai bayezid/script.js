@@ -58,33 +58,33 @@ bgMusic.addEventListener("ended", nextTrack);
 const djLineup = [
   {
     id: 1,
-    name: "ARIA NOVA",
-    date: "April 28",
-    day: "Friday",
-    genre: "Melodic House",
+    name: "BOTANI ASIF",
+    date: "DECEMBER 29",
+    day: "Tuesday",
+    genre: "EDM Drop's",
     setTime: "11:30 PM – 02:30 AM",
     img: "images/dj1.jpeg",
-    desc: "High-energy melodic house and vocal grooves setting the opening weekend tone on the main floor."
+    desc: "ek plate bhat e hoy na 7 plate lage. polare whiskey khawaite parle dance floor e agun dhorai dey."
   },
   {
     id: 2,
-    name: "BASS VORTEX",
-    date: "April 29",
-    day: "Saturday",
+    name: "CAKE SUMIT",
+    date: "DECEMBER 30",
+    day: "Wednesday",
     genre: "Bass & Electro",
     setTime: "12:00 AM – 03:00 AM",
     img: "images/dj2.jpeg",
-    desc: "Heavy festival drops, relentless basslines, and full-room lighting synchronization all night."
+    desc: "Cake dekhle matha nosto hoye jay. bhai brother chine na. ckae khawaile dloor e dj perfornmence purai top..."
   },
   {
     id: 3,
-    name: "DUO KIMONOS",
-    date: "May 19",
-    day: "Friday",
+    name: "DJ COSTA",
+    date: "DECEMBER 31",
+    day: "Thusday",
     genre: "Afro & Techno",
     setTime: "11:00 PM – 03:00 AM",
     img: "images/dj3.jpeg",
-    desc: "Hypnotic back-to-back live synth and percussion sets straight from international club circuits."
+    desc: "Ashol kobriraj. majhemjahe whiskey kahile jin e dhore tokhon kaoke chine na . tobe eta shotto gan bajanor pasha pashi nacheo fatafati."
   }
 ];
 
