@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOCTURNE — Nightclub &amp; DJ Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-box">NOCTURNE</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#top">Party Details</a>
+        <a href="#dj-portal" class="active-link">DJ Portal</a>
+        <a href="#gallery">Party Gallery</a>
+        <a href="#meet-host">Host</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-nav-book" onclick="openActionModal('Reservation')">Book Table</button>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Toggle Menu">&#9776;</button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#top" onclick="closeMobileMenu()">Party Details</a>
+      <a href="#dj-portal" onclick="closeMobileMenu()">DJ Portal</a>
+      <a href="#gallery" onclick="closeMobileMenu()">Party Gallery (9)</a>
+      <a href="#meet-host" onclick="closeMobileMenu()">Meet Our Host</a>
+      <button class="btn-primary full-width" onclick="closeMobileMenu(); openActionModal('Reservation')">Book Table</button>
+    </div>
+  </header>
+
+  <!-- 1. FULL-SCREEN LANDING HERO (100vh + 16:9 COVER) -->
+  <section id="top" class="hero-fullscreen">
+    <div class="hero-bg-wrap">
+      <img src="images/hero.jpg" alt="Main Club Party" class="hero-bg-img" />
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container hero-content">
+      <div class="hero-text-panel reveal">
+        <span class="badge-live"><span class="dot"></span> Friday Night Experience</span>
+        <h1 class="hero-title">
+          HIGH ENERGY<br />
+          NIGHTCLUB.<br />
+          <span class="accent-red">LIVE DJS</span> &amp; VIP SPACE.
+        </h1>
+        <p class="hero-subtitle">
+          An exclusive underground lounge experience featuring world-class guest DJs, curated bottle service, and an unforgettable midnight atmosphere.
+        </p>
+
+        <div class="party-meta-grid">
+          <div class="meta-box">
+            <span class="meta-label">Doors Open</span>
+            <span class="meta-value">10:00 PM – 03:00 AM</span>
+          </div>
+          <div class="meta-box">
+            <span class="meta-label">Dress Code</span>
+            <span class="meta-value gold-text">Upscale Nightlife</span>
+          </div>
+          <div class="meta-box meta-wide">
+            <span class="meta-label">Venue</span>
+            <span class="meta-value">Main Lounge &amp; Multi-Level VIP</span>
+          </div>
+        </div>
+
+        <div class="hero-cta-group">
+          <a href="#dj-portal" class="btn-primary">Explore DJ Portal</a>
+          <button class="btn-outline" onclick="openActionModal('Reservation')">Reserve VIP</button>
+        </div>
+      </div>
+    </div>
+
+    <a href="#dj-portal" class="scroll-indicator" aria-label="Scroll to DJ Portal">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </a>
+  </section>
+
+  <!-- 2. UPCOMING EVENTS — DJ PORTAL (dj1, dj2, dj3) -->
+  <section id="dj-portal" class="dj-section">
+    <div class="container">
+      <div class="section-header-bordered reveal">
+        <p class="kicker">DJ Portal</p>
+        <h2 class="section-title-bold">Upcoming Events</h2>
+      </div>
+
+      <div class="dj-grid" id="djGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. ABOUT / VIBE SECTION -->
+  <section class="about-section">
+    <div class="container about-inner reveal">
+      <div class="crest-circle">&#10022;</div>
+      <h2 class="section-title-bold">Nocturne Liquor Lounge</h2>
+      <p class="about-desc">
+        An unequivocal experience of what a discreet, high-end club lounge has to offer. From signature cocktails and premium bottles to precision sound and lighting, every night is curated for maximum energy.
+      </p>
+
+      <div class="pillars-grid">
+        <div class="pillar-item">
+          <h3>Beautiful Place</h3>
+          <p>Crimson ambient architecture &amp; plush VIP booths</p>
+        </div>
+        <div class="pillar-item">
+          <h3>Good Music</h3>
+          <p>House, Bass &amp; Melodic Techno by featured DJs</p>
+        </div>
+        <div class="pillar-item">
+          <h3>High Energy</h3>
+          <p>Non-stop midnight atmosphere until 3:00 AM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. PARTY PICTURES GALLERY (1 to 9) -->
+  <section id="gallery" class="gallery-section">
+    <div class="container">
+      <div class="gallery-top reveal">
+        <div>
+          <p class="kicker">Nightlife Moments</p>
+          <h2 class="section-title-bold">Party Pictures</h2>
+        </div>
+        <p class="gallery-hint">9 Curated Club Frames &bull; Click Any Photo to Expand</p>
+      </div>
+
+      <div class="party-grid" id="partyGalleryGrid"></div>
+
+      <div class="action-buttons-row reveal">
+        <button class="btn-outline wide-btn" onclick="openActionModal('Reservation')">Reservation</button>
+        <button class="btn-outline wide-btn" onclick="openActionModal('Events & Guestlist')">Events</button>
+        <button class="btn-outline wide-btn" onclick="openActionModal('Private Renting')">Renting</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MEET OUR HOST — BAYEZID HASAN -->
+  <section id="meet-host" class="host-section">
+    <div class="container host-grid">
+      <div class="host-photo-col reveal">
+        <div class="host-frame">
+          <img src="images/host.jpg" alt="Host Bayezid Hasan" class="host-img" />
+          <div class="host-photo-fade"></div>
+          <span class="host-badge">Executive Club Host</span>
+        </div>
+      </div>
+
+      <div class="host-info-col reveal">
+        <p class="kicker gold-text">Meet Our Host</p>
+        <h2 class="host-name-bold">Bayezid<br />Hasan</h2>
+        <p class="host-bio">
+          Curating every beat, bottle, and VIP table so your night hits differently. Reach out directly for priority guestlist access, table reservations, and private celebrations.
+        </p>
+
+        <div class="hours-card">
+          <h3>Opening Hours</h3>
+          <div class="hours-row"><span>THURSDAY</span><span>10:00 PM – 03:00 AM</span></div>
+          <div class="hours-row"><span>FRIDAY</span><span>10:00 PM – 03:00 AM</span></div>
+          <div class="hours-row no-border"><span>SATURDAY</span><span>10:00 PM – 03:00 AM</span></div>
+        </div>
+
+        <div class="host-cta-group">
+          <button class="btn-white" onclick="openActionModal('VIP Host Table with Bayezid Hasan')">Book With Host</button>
+          <button class="btn-outline" onclick="openActionModal('Contact & VIP Inquiry')">Contact Info</button>
+        </div>
+        <p class="contact-line">VIP Tables &amp; Private Bookings &bull; reservations@nocturnelounge.com</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="brand-box">NOCTURNE</div>
+      <p class="copyright">&copy; 2026 Nocturne Lounge &amp; DJ Portal &bull; Hosted by Bayezid Hasan</p>
+    </div>
+  </footer>
+
+  <!-- DJ DETAILS MODAL -->
+  <div class="modal-backdrop" id="djModal">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeDjModal()">&times;</button>
+      <img id="djModalImg" src="" alt="DJ Portrait" class="modal-dj-img" />
+      <div class="modal-body">
+        <div class="modal-meta">
+          <span id="djModalGenre"></span>
+          <span id="djModalDate"></span>
+        </div>
+        <h3 id="djModalName" class="modal-title"></h3>
+        <p id="djModalDesc" class="modal-desc"></p>
+        <div class="modal-footer">
+          <span id="djModalTime" class="modal-time"></span>
+          <button class="btn-primary" onclick="closeDjModal(); openActionModal('Guestlist for ' + document.getElementById('djModalName').textContent)">Join Guestlist</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GALLERY LIGHTBOX MODAL -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+    <div class="lightbox-wrap">
+      <img id="lightboxImg" src="" alt="Party Photo" class="lightbox-img" />
+      <div class="lightbox-controls">
+        <button class="btn-outline" onclick="stepLightbox(-1)">Prev</button>
+        <span id="lightboxCaption"></span>
+        <button class="btn-outline" onclick="stepLightbox(1)">Next</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal-backdrop" id="actionModal">
+    <div class="modal-card form-card">
+      <button class="modal-close" onclick="closeActionModal()">&times;</button>
+      <p class="kicker">Nocturne Concierge</p>
+      <h3 id="actionModalTitle" class="modal-title">Reservation</h3>
+
+      <form id="bookingForm" onsubmit="submitBooking(event)" class="booking-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" required placeholder="Your name" />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Guests</label>
+            <input type="number" min="1" max="30" value="4" required />
+          </div>
+          <div class="form-group">
+            <label>Preferred Night</label>
+            <select>
+              <option>Friday — April 28</option>
+              <option>Saturday — April 29</option>
+              <option>Friday — May 19</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-primary full-width">Confirm Request</button>
+      </form>
+
+      <div id="bookingSuccess" class="booking-success hidden">
+        Request received! Our host team will confirm your spot shortly.
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
