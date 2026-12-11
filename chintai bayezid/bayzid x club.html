@@ -11,6 +11,33 @@
 </head>
 <body>
 
+  <!-- 0. ENTER THE ARENA SPLASH SCREEN -->
+  <div class="arena-gate" id="arenaGate">
+    <div class="arena-gate-inner">
+      <div class="brand-box gate-logo">NOCTURNE</div>
+      <p class="kicker">VIP Club &amp; Live DJ Experience</p>
+      <h1 class="gate-title">WELCOME TO THE<br /><span class="accent-red">UNDERGROUND</span></h1>
+      <p class="gate-sub">Turn on your sound for the full midnight club atmosphere.</p>
+      <button class="btn-primary gate-btn" onclick="enterArena()">ENTER THE ARENA</button>
+    </div>
+  </div>
+
+  <!-- BACKGROUND AUDIO ELEMENT -->
+  <audio id="bgMusic" preload="auto"></audio>
+
+  <!-- FLOATING MUSIC CONTROLLER (Bottom Right) -->
+  <div class="music-dock" id="musicDock">
+    <div class="eq-bars" id="eqBars">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="music-info">
+      <span class="music-label">NOW PLAYING</span>
+      <strong id="trackName">Club Mix 01</strong>
+    </div>
+    <button class="music-btn" id="playPauseBtn" onclick="toggleMusic()" title="Play/Pause">&#10074;&#10074;</button>
+    <button class="music-btn" onclick="nextTrack()" title="Next Track">&#9654;&#9654;</button>
+  </div>
+
   <!-- TOP NAVIGATION -->
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
@@ -38,10 +65,10 @@
     </div>
   </header>
 
-  <!-- 1. FULL-SCREEN LANDING HERO (100vh + 16:9 COVER) -->
+  <!-- 1. FULL-SCREEN LANDING HERO -->
   <section id="top" class="hero-fullscreen">
     <div class="hero-bg-wrap">
-      <img src="images/hero.jpg" alt="Main Club Party" class="hero-bg-img" />
+      <img src="images/hero.jpeg" alt="Main Club Party" class="hero-bg-img" />
       <div class="hero-overlay"></div>
     </div>
 
@@ -149,7 +176,7 @@
     <div class="container host-grid">
       <div class="host-photo-col reveal">
         <div class="host-frame">
-          <img src="images/host.jpg" alt="Host Bayezid Hasan" class="host-img" />
+          <img src="images/host.jpeg" alt="Host Bayezid Hasan" class="host-img" />
           <div class="host-photo-fade"></div>
           <span class="host-badge">Executive Club Host</span>
         </div>

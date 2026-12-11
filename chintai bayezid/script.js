@@ -1,0 +1,246 @@
+// 0. BACKGROUND MUSIC PLAYLIST (music/track1.mp3, music/track2.mp3)
+const playlist = [
+  { title: "Midnight Club Set 01", src: "music/track1.mp3" },
+  { title: "Underground Bass 02", src: "music/track2.mp3" }
+];
+
+let currentTrackIdx = 0;
+const bgMusic = document.getElementById("bgMusic");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const trackNameEl = document.getElementById("trackName");
+const eqBars = document.getElementById("eqBars");
+
+function loadTrack(idx) {
+  currentTrackIdx = idx;
+  bgMusic.src = playlist[currentTrackIdx].src;
+  trackNameEl.textContent = playlist[currentTrackIdx].title;
+}
+
+function enterArena() {
+  document.getElementById("arenaGate").classList.add("entered");
+  document.body.classList.remove("locked");
+
+  loadTrack(0);
+  bgMusic.volume = 0.6;
+  bgMusic.play().then(() => {
+    playPauseBtn.innerHTML = "&#10074;&#10074;";
+    eqBars.classList.add("playing");
+  }).catch(() => {
+    playPauseBtn.innerHTML = "&#9654;";
+    eqBars.classList.remove("playing");
+  });
+}
+
+function toggleMusic() {
+  if (bgMusic.paused) {
+    bgMusic.play();
+    playPauseBtn.innerHTML = "&#10074;&#10074;";
+    eqBars.classList.add("playing");
+  } else {
+    bgMusic.pause();
+    playPauseBtn.innerHTML = "&#9654;";
+    eqBars.classList.remove("playing");
+  }
+}
+
+function nextTrack() {
+  const nextIdx = (currentTrackIdx + 1) % playlist.length;
+  loadTrack(nextIdx);
+  bgMusic.play();
+  playPauseBtn.innerHTML = "&#10074;&#10074;";
+  eqBars.classList.add("playing");
+}
+
+bgMusic.addEventListener("ended", nextTrack);
+
+// 1. DJ PORTAL DATA (images/dj1.jpg to images/dj3.jpg)
+const djLineup = [
+  {
+    id: 1,
+    name: "ARIA NOVA",
+    date: "April 28",
+    day: "Friday",
+    genre: "Melodic House",
+    setTime: "11:30 PM – 02:30 AM",
+    img: "images/dj1.jpg",
+    desc: "High-energy melodic house and vocal grooves setting the opening weekend tone on the main floor."
+  },
+  {
+    id: 2,
+    name: "BASS VORTEX",
+    date: "April 29",
+    day: "Saturday",
+    genre: "Bass & Electro",
+    setTime: "12:00 AM – 03:00 AM",
+    img: "images/dj2.jpg",
+    desc: "Heavy festival drops, relentless basslines, and full-room lighting synchronization all night."
+  },
+  {
+    id: 3,
+    name: "DUO KIMONOS",
+    date: "May 19",
+    day: "Friday",
+    genre: "Afro & Techno",
+    setTime: "11:00 PM – 03:00 AM",
+    img: "images/dj3.jpg",
+    desc: "Hypnotic back-to-back live synth and percussion sets straight from international club circuits."
+  }
+];
+
+// 2. PARTY PICTURES DATA (images/1.jpg to images/9.jpg)
+const partyPhotos = [
+  { id: 1, title: "Main Floor Sparklers", img: "images/1.jpg" },
+  { id: 2, title: "VIP Booth Toast", img: "images/2.jpg" },
+  { id: 3, title: "Midnight Crowd Energy", img: "images/3.jpg" },
+  { id: 4, title: "Crimson Lantern Lounge", img: "images/4.jpg" },
+  { id: 5, title: "DJ Console Spotlight", img: "images/5.jpg" },
+  { id: 6, title: "Champagne Parade", img: "images/6.jpg" },
+  { id: 7, title: "Signature Cocktails", img: "images/7.jpg" },
+  { id: 8, title: "Late Night Techno Set", img: "images/8.jpg" },
+  { id: 9, title: "Afterhours Finale", img: "images/9.jpg" }
+];
+
+let currentLightboxIdx = 0;
+
+function renderDjPortal() {
+  const grid = document.getElementById("djGrid");
+  grid.innerHTML = djLineup.map((dj) => `
+    <article class="dj-card reveal" onclick="openDjModal(${dj.id})">
+      <div class="dj-poster">
+        <img src="${dj.img}" alt="${dj.name}" />
+        <div class="dj-poster-overlay"></div>
+        <span class="dj-club-tag">Nocturne</span>
+        <div class="dj-poster-caption">
+          <h3>${dj.name}</h3>
+          <p>${dj.day} &bull; ${dj.date}</p>
+        </div>
+      </div>
+      <div class="dj-pill-bar">
+        <div class="dj-pill-name">${dj.name}</div>
+        <div class="dj-pill-date">
+          <strong>${dj.date}</strong>
+          <span>${dj.day}</span>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function renderPartyGallery() {
+  const grid = document.getElementById("partyGalleryGrid");
+  grid.innerHTML = partyPhotos.map((p, idx) => {
+    const isLast = idx === partyPhotos.length - 1;
+    return `
+      <article class="party-card reveal ${isLast ? "wide-card" : ""}" onclick="openLightbox(${idx})">
+        <div class="party-img-wrap">
+          <img src="${p.img}" alt="${p.title}" />
+        </div>
+        <div class="party-card-footer">
+          <h3>${p.title}</h3>
+          <span class="photo-num">0${p.id}</span>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mobileDrawer = document.getElementById("mobileDrawer");
+
+hamburgerBtn.addEventListener("click", () => {
+  mobileDrawer.classList.toggle("open");
+});
+
+function closeMobileMenu() {
+  mobileDrawer.classList.remove("open");
+}
+
+window.addEventListener("scroll", () => {
+  const navbar = document.getElementById("navbar");
+  navbar.classList.toggle("scrolled", window.scrollY > 40);
+});
+
+function openDjModal(id) {
+  const dj = djLineup.find((item) => item.id === id);
+  if (!dj) return;
+  document.getElementById("djModalImg").src = dj.img;
+  document.getElementById("djModalGenre").textContent = dj.genre;
+  document.getElementById("djModalDate").textContent = `${dj.day}, ${dj.date}`;
+  document.getElementById("djModalName").textContent = dj.name;
+  document.getElementById("djModalDesc").textContent = dj.desc;
+  document.getElementById("djModalTime").textContent = `Set Time: ${dj.setTime}`;
+  document.getElementById("djModal").classList.add("active");
+}
+
+function closeDjModal() {
+  document.getElementById("djModal").classList.remove("active");
+}
+
+function openLightbox(idx) {
+  currentLightboxIdx = idx;
+  updateLightbox();
+  document.getElementById("lightboxModal").classList.add("active");
+}
+
+function closeLightbox() {
+  document.getElementById("lightboxModal").classList.remove("active");
+}
+
+function stepLightbox(dir) {
+  currentLightboxIdx = (currentLightboxIdx + dir + partyPhotos.length) % partyPhotos.length;
+  updateLightbox();
+}
+
+function updateLightbox() {
+  const item = partyPhotos[currentLightboxIdx];
+  document.getElementById("lightboxImg").src = item.img;
+  document.getElementById("lightboxCaption").textContent = `${item.title} (${currentLightboxIdx + 1} / ${partyPhotos.length})`;
+}
+
+function openActionModal(title) {
+  document.getElementById("actionModalTitle").textContent = title;
+  document.getElementById("bookingForm").classList.remove("hidden");
+  document.getElementById("bookingSuccess").classList.add("hidden");
+  document.getElementById("actionModal").classList.add("active");
+}
+
+function closeActionModal() {
+  document.getElementById("actionModal").classList.remove("active");
+}
+
+function submitBooking(e) {
+  e.preventDefault();
+  document.getElementById("bookingForm").classList.add("hidden");
+  document.getElementById("bookingSuccess").classList.remove("hidden");
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") {
+    closeDjModal();
+    closeLightbox();
+    closeActionModal();
+  }
+  if (document.getElementById("lightboxModal").classList.contains("active")) {
+    if (e.key === "ArrowRight") stepLightbox(1);
+    if (e.key === "ArrowLeft") stepLightbox(-1);
+  }
+});
+
+function initScrollReveal() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.body.classList.add("locked");
+  renderDjPortal();
+  renderPartyGallery();
+  initScrollReveal();
+});
