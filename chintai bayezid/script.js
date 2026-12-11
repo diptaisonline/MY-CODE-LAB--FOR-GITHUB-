@@ -62,7 +62,7 @@ const djLineup = [
     day: "Friday",
     genre: "Melodic House",
     setTime: "11:30 PM – 02:30 AM",
-    img: "images/dj1.jpg",
+    img: "images/dj1.jpeg",
     desc: "High-energy melodic house and vocal grooves setting the opening weekend tone on the main floor."
   },
   {
@@ -72,7 +72,7 @@ const djLineup = [
     day: "Saturday",
     genre: "Bass & Electro",
     setTime: "12:00 AM – 03:00 AM",
-    img: "images/dj2.jpg",
+    img: "images/dj2.jpeg",
     desc: "Heavy festival drops, relentless basslines, and full-room lighting synchronization all night."
   },
   {
@@ -82,22 +82,23 @@ const djLineup = [
     day: "Friday",
     genre: "Afro & Techno",
     setTime: "11:00 PM – 03:00 AM",
-    img: "images/dj3.jpg",
+    img: "images/dj3.jpeg",
     desc: "Hypnotic back-to-back live synth and percussion sets straight from international club circuits."
   }
 ];
 
 // 2. PARTY PICTURES DATA (images/1.jpg to images/9.jpg)
 const partyPhotos = [
-  { id: 1, title: "Main Floor Sparklers", img: "images/1.jpg" },
-  { id: 2, title: "VIP Booth Toast", img: "images/2.jpg" },
-  { id: 3, title: "Midnight Crowd Energy", img: "images/3.jpg" },
-  { id: 4, title: "Crimson Lantern Lounge", img: "images/4.jpg" },
-  { id: 5, title: "DJ Console Spotlight", img: "images/5.jpg" },
-  { id: 6, title: "Champagne Parade", img: "images/6.jpg" },
-  { id: 7, title: "Signature Cocktails", img: "images/7.jpg" },
-  { id: 8, title: "Late Night Techno Set", img: "images/8.jpg" },
-  { id: 9, title: "Afterhours Finale", img: "images/9.jpg" }
+  { id: 1, title: "Main Floor Sparklers", img: "images/1.jpeg" },
+  { id: 2, title: "VIP Booth Toast", img: "images/2.jpeg" },
+  { id: 3, title: "Midnight Crowd Energy", img: "images/3.jpeg" },
+  { id: 4, title: "Crimson Lantern Lounge", img: "images/4.jpeg" },
+  { id: 5, title: "DJ Console Spotlight", img: "images/5.jpeg" },
+  { id: 6, title: "Champagne Parade", img: "images/6.jpeg" },
+  { id: 7, title: "Signature Cocktails", img: "images/7.jpeg" },
+  { id: 8, title: "Late Night Techno Set", img: "images/8.jpeg" },
+  { id: 9, title: "Afterhours Finale", img: "images/9.jpeg" },
+  { id: 10, title: "VIP Lounge Encore", img: "images/10.jpeg" }
 ];
 
 let currentLightboxIdx = 0;
@@ -129,15 +130,15 @@ function renderDjPortal() {
 function renderPartyGallery() {
   const grid = document.getElementById("partyGalleryGrid");
   grid.innerHTML = partyPhotos.map((p, idx) => {
-    const isLast = idx === partyPhotos.length - 1;
+    const numLabel = p.id < 10 ? `0${p.id}` : `${p.id}`;
     return `
-      <article class="party-card reveal ${isLast ? "wide-card" : ""}" onclick="openLightbox(${idx})">
+      <article class="party-card reveal" onclick="openLightbox(${idx})">
         <div class="party-img-wrap">
           <img src="${p.img}" alt="${p.title}" />
         </div>
         <div class="party-card-footer">
           <h3>${p.title}</h3>
-          <span class="photo-num">0${p.id}</span>
+          <span class="photo-num">${numLabel}</span>
         </div>
       </article>
     `;

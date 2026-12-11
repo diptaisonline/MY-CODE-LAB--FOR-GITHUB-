@@ -705,10 +705,13 @@ img {
   color: var(--text-muted);
 }
 
+/* 4. PARTY GALLERY — INSTAGRAM 4:5 RATIO FIX */
 .party-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 26px;
+  gap: 28px;
+  max-width: 1050px; /* 4:5 ছবিগুলো যেন স্ক্রিনে অতিরিক্ত বড় না হয়ে সুন্দর দেখায় */
+  margin: 0 auto;
 }
 
 .party-card {
@@ -724,16 +727,31 @@ img {
   transform: translateY(-2px);
 }
 
+/* ৯ নম্বর ছবিটি নিচে মাঝখানে 4:5 রেশিওতেই থাকবে, চ্যাপ্টা হয়ে কাটবে না */
 .party-card.wide-card {
   grid-column: span 2;
+  max-width: 510px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .party-img-wrap {
   width: 100%;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5; /* Instagram Portrait Ratio */
   overflow: hidden;
 }
 
+.party-card.wide-card .party-img-wrap {
+  aspect-ratio: 4 / 5;
+}
+
+.party-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top; /* মানুষের মাথা বা মুখ যেন কখনো না কাটে */
+  transition: transform 0.5s ease;
+}
 .party-card.wide-card .party-img-wrap {
   aspect-ratio: 21 / 9;
 }
