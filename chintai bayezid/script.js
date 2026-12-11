@@ -1,7 +1,8 @@
 // 0. BACKGROUND MUSIC PLAYLIST (music/track1.mp3, music/track2.mp3)
 const playlist = [
-  { title: "Midnight Club Set 01", src: "music/track1.mp3" },
-  { title: "Underground Bass 02", src: "music/track2.mp3" }
+  { title: "Sumaiya Special", src: "music/track1.mp4" },
+  { title: "Cake Special", src: "music/track2.mp4" },
+  { title: "Carew Special", src: "music/track3.mp4" }
 ];
 
 let currentTrackIdx = 0;
